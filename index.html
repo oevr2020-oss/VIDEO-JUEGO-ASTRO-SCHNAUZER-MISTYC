@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astro &amp; Schnauzer: Odisea Mística</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="arcade-wrapper">
+    <header class="game-header">
+      <div class="brand">
+        <span class="badge-retro">PIXEL 2D</span>
+        <h1>ASTRO &amp; SCHNAUZER: ODISEA MÍSTICA</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-music" class="retro-btn small" title="Activar o silenciar música">🎵 MÚSICA: ON</button>
+        <button id="btn-sfx" class="retro-btn small" title="Activar o silenciar efectos">🔊 SFX: ON</button>
+        <button id="btn-pause" class="retro-btn small" title="Pausar juego (P)">⏸ PAUSA</button>
+      </div>
+    </header>
+
+    <!-- HUD Superior estilo Super Mario Retro -->
+    <section class="hud-bar" aria-label="Información de partida">
+      <div class="hud-item">
+        <span class="hud-label">VIDAS</span>
+        <span id="hud-hearts" class="hud-value hearts">❤️❤️❤️</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ESTRELLAS</span>
+        <span id="hud-stars" class="hud-value gold">★ 0 / 0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PUNTOS</span>
+        <span id="hud-score" class="hud-value">000000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PLANETA</span>
+        <span id="hud-world" class="hud-value cyan">1-1 RUNAS</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BENDICIÓN</span>
+        <span id="hud-buff" class="hud-value magenta">NINGUNA</span>
+      </div>
+    </section>
+
+    <!-- Contenedor Principal del Juego -->
+    <main class="stage-container">
+      <canvas id="game-canvas" width="640" height="360" tabindex="0"></canvas>
+
+      <!-- Pantalla de Título -->
+      <div id="overlay-title" class="overlay active">
+        <div class="overlay-card">
+          <div class="subtitle-mystic">✦ ERA ANCESTRAL CÓSMICA ✦</div>
+          <h2 class="pixel-title">ASTRO &amp; SCHNAUZER</h2>
+          <p class="lore-text">
+            Viaja junto a tu fiel perrito <strong>Schnauzer espacial</strong> por antiguos planetas místicos.
+            Recolecta estrellas sagradas, recibe la bendición de las <strong>Hadas</strong>, enfrenta
+            <strong>Leones</strong>, <strong>Águilas</strong> y <strong>Dragones ancestrales</strong>, y destruye
+            <strong>Cometas y Meteoros</strong> con tu pistola espacial.
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-box">
+              <span class="key-badge">⬅ ➡</span>
+              <span>Caminar / Correr</span>
+            </div>
+            <div class="control-box">
+              <span class="key-badge">⬆</span>
+              <span>Saltar (mantén para salto alto)</span>
+            </div>
+            <div class="control-box">
+              <span class="key-badge">CLIC IZQ.</span>
+              <span>Apuntar y disparar pistola espacial</span>
+            </div>
+            <div class="control-box">
+              <span class="key-badge">⬇ / B</span>
+              <span>Bajar plataforma / Ladrido sónico</span>
+            </div>
+          </div>
+
+          <button id="btn-start" class="retro-btn primary">▶ INICIAR AVENTURA</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Pausa -->
+      <div id="overlay-pause" class="overlay">
+        <div class="overlay-card compact">
+          <h2 class="pixel-title">JUEGO EN PAUSA</h2>
+          <p class="lore-text">Tu Schnauzer vigila el horizonte estelar mientras descansas.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="retro-btn primary">▶ CONTINUAR</button>
+            <button id="btn-restart-pause" class="retro-btn">↺ REINICIAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de Cambio de Planeta / Nivel -->
+      <div id="overlay-level" class="overlay">
+        <div class="overlay-card compact">
+          <div class="subtitle-mystic">✦ PORTAL ANCESTRAL ACTIVADO ✦</div>
+          <h2 id="level-clear-title" class="pixel-title">¡PLANETA COMPLETADO!</h2>
+          <p id="level-clear-stats" class="lore-text"></p>
+          <button id="btn-next-level" class="retro-btn primary">🚀 SIGUIENTE PLANETA</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Game Over / Victoria -->
+      <div id="overlay-end" class="overlay">
+        <div class="overlay-card compact">
+          <div id="end-badge" class="subtitle-mystic">✦ FIN DE LA EXPEDICIÓN ✦</div>
+          <h2 id="end-title" class="pixel-title">GAME OVER</h2>
+          <p id="end-summary" class="lore-text"></p>
+          <button id="btn-play-again" class="retro-btn primary">↺ JUGAR DE NUEVO</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="game-footer">
+      <span><strong>Controles:</strong> Flechas ⬅ ⬆ ⬇ ➡ para moverte y saltar · <strong>Clic izquierdo</strong> sobre el mapa para disparar · <strong>Tecla B</strong> ladrido del Schnauzer · <strong>P</strong> pausa</span>
+    </footer>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/sprites.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
